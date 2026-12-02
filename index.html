@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz 8 Meses Princesa</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@900&family=Quicksand:wght@600&display=swap');
+  *{box-sizing:border-box}
+  body{background:#0a0a12;margin:0;font-family:'Poppins',sans-serif;color:white;overflow:hidden;text-align:center}
+  
+  .pantalla{display:none;height:100vh;padding:20px;flex-direction:column;justify-content:center;align-items:center;position:relative;z-index:2}
+  .pantalla.activa{display:flex}
+
+  .petalos{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+  .petalo{position:absolute;top:-50px;animation:caer linear infinite}
+  @keyframes caer{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(110vh) rotate(360deg)}}
+
+  .corona{font-size:5rem;filter:drop-shadow(0 0 20px #FFD700);animation:flotar 2s ease-in-out infinite}
+  h1{font-size:3.2rem;line-height:1.1;margin:0;background:url('https://i.gifer.com/7plQ.gif') bottom center / 100% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:latido 2.5s ease-in-out infinite}
+  .subtitulo{font-family:'Quicksand',sans-serif;font-size:1.4rem;color:#ff4d6d;text-shadow:0 0 20px #ff4d6d;margin-top:20px;line-height:1.4}
+
+  .btn{background:#ff4d6d;border:none;color:white;padding:15px 25px;border-radius:30px;font-size:1.1rem;font-weight:900;margin-top:25px;box-shadow:0 0 20px #ff4d6d;cursor:pointer;animation:latido 1.2s infinite}
+
+  .carrusel{width:100%;max-width:380px;height:520px;overflow:hidden;border-radius:20px;border:3px solid #ff4d6d;box-shadow:0 0 30px #ff4d6d;position:relative;background:#000}
+  .slides{display:flex;height:100%;transition:transform 0.4s ease}
+  .slide{min-width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:15px}
+  .slide img{width:100%;height:85%;object-fit:cover;border-radius:15px}
+  .slide p{margin:10px 0 0 0;font-family:'Quicksand',sans-serif}
+  .slide.final{background:#0a0a12;padding:25px}
+  .slide.final h2{font-size:2rem;line-height:1.2;color:#ff4d6d;text-shadow:0 0 20px #ff4d6d}
+  .contador{margin-top:12px;font-family:'Quicksand',sans-serif;opacity:.8}
+  .hint{font-size:.9rem;opacity:.7;margin-top:8px;font-family:'Quicksand',sans-serif}
+
+  @keyframes flotar{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+  @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+</style>
+</head>
+<body>
+
+<div class="petalos" id="petalos"></div>
+
+<!-- PANTALLA 1 -->
+<div class="pantalla activa" id="p1">
+  <div class="corona">👑</div>
+  <h1>TE AMO<br>PRINCESA</h1>
+  <div class="subtitulo">Feliz 8 meses<br>te amo inmensamente.</div>
+  <button class="btn" onclick="verFotos()">Ver nuestros recuerdos ❤️</button>
+  <div style="font-size:2rem;margin-top:15px">❤️✨❤️</div>
+</div>
+
+<!-- PANTALLA 2 - FOTOS -->
+<div class="pantalla" id="p2">
+  <h2 style="margin:0 0 10px 0">Nuestros 8 meses 👑❤️</h2>
+  <div class="carrusel" id="carrusel">
+    <div class="slides" id="slides">
+      <div class="slide"><img src="https://i.postimg.cc/15MStnKS/1.jpg"><p>Mi princesa hermosa ✨</p></div>
+      <div class="slide"><img src="https://i.postimg.cc/Ss0F5WmK/2.jpg"><p>Siempre de tu mano 🤝❤️</p></div>
+      <div class="slide"><img src="https://i.postimg.cc/XJwS0pvz/3.jpg"><p>Mi lugar favorito es a tu lado 💖</p></div>
+      <div class="slide final">
+        <div style="font-size:4rem">👑</div>
+        <h2>TE AMO MI LLAVERITO, MUCHAS GRACIAS POR ESTAR A MI LADO A PESAR DE TODAS LAS ADVERSIDADES.</h2>
+        <p style="font-family:'Quicksand'">Feliz 8 meses, mi princesa ❤️</p>
+        <div style="font-size:2rem">❤️🌹❤️</div>
+      </div>
+    </div>
+  </div>
+  <div class="contador" id="contador">1 / 4 - Desliza 👉</div>
+  <div class="hint">Desliza con el dedo para ver todas</div>
+</div>
+
+<script>
+  const cont = document.getElementById('petalos');
+  const emojis = ['🌹','🌸','💖','🌷','✨','❤️'];
+  for(let i=0;i<25;i++){
+    const s=document.createElement('span'); s.className='petalo';
+    s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDuration=(Math.random()*4+4)+'s';
+    s.style.animationDelay=(Math.random()*5)+'s';
+    s.style.fontSize=(Math.random()*1+1)+'rem';
+    cont.appendChild(s);
+  }
+
+  function verFotos(){
+    document.getElementById('p1').classList.remove('activa');
+    document.getElementById('p2').classList.add('activa');
+  }
+
+  let indice=0; const total=4;
+  const slides=document.getElementById('slides');
+  const contador=document.getElementById('contador');
+  let inicioX=0;
+  const carrusel=document.getElementById('carrusel');
+
+  carrusel.addEventListener('touchstart', e=>{ inicioX=e.touches[0].clientX });
+  carrusel.addEventListener('touchend', e=>{
+    let finX=e.changedTouches[0].clientX;
+    let diff=inicioX-finX;
+    if(diff>50 && indice<total-1) indice++;
+    if(diff<-50 && indice>0) indice--;
+    actualizar();
+  });
+  carrusel.addEventListener('click', ()=>{
+    if(indice<total-1) indice++; else indice=0; actualizar();
+  });
+
+  function actualizar(){
+    slides.style.transform=`translateX(-${indice*100}%)`;
+    contador.textContent=(indice+1)+' / 4 - Desliza 👉';
+  }
+</script>
+</body>
+</html>
